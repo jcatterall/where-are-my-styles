@@ -4,6 +4,7 @@
   "description": "Automatically opens a colocated companion stylesheet beside your component.",
   "version": "0.1.0",
   "publisher": "jcatterall",
+  "icon": "icon.png",
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
