@@ -1,0 +1,7 @@
+src/
+esbuild.mjs
+tsconfig.json
+.gitignore
+node_modules/
+**/*.map
+!dist/extension.js

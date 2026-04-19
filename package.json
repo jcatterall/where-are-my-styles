@@ -1,0 +1,79 @@
+{
+  "name": "where-are-my-styles",
+  "displayName": "Where Are My Styles",
+  "description": "Automatically opens a colocated companion stylesheet beside your component.",
+  "version": "0.1.0",
+  "publisher": "jcatterall",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["css modules", "scss", "styles", "companion", "react", "typescript"],
+  "main": "./dist/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "whereAreMyStyles.openCompanion",
+        "title": "Where Are My Styles: Open Companion Stylesheet"
+      },
+      {
+        "command": "whereAreMyStyles.toggle",
+        "title": "Where Are My Styles: Toggle Auto-Open"
+      }
+    ],
+    "configuration": {
+      "title": "Where Are My Styles",
+      "properties": {
+        "whereAreMyStyles.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable automatic companion stylesheet opening.",
+          "scope": "resource"
+        },
+        "whereAreMyStyles.componentExtensions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [".tsx", ".jsx", ".ts", ".js"],
+          "description": "File extensions that trigger companion lookup.",
+          "scope": "resource"
+        },
+        "whereAreMyStyles.companionPatterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [".module.css", ".module.scss"],
+          "description": "Suffix patterns to look for as companions, checked in priority order.",
+          "scope": "resource"
+        },
+        "whereAreMyStyles.preserveFocus": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep focus on the component file after opening the companion.",
+          "scope": "resource"
+        },
+        "whereAreMyStyles.splitDirection": {
+          "type": "string",
+          "enum": ["beside", "below"],
+          "default": "beside",
+          "description": "Direction to open the companion split.",
+          "scope": "resource"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "build:watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && vsce package --out where-are-my-styles.vsix --allow-missing-repository",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  }
+}
